@@ -3,17 +3,47 @@ import { useNavigate } from 'react-router-dom';
 import { Users, ShieldCheck, PenTool, ArrowRight } from 'lucide-react';
 import DarkModeToggle from './DarkModeToggle';
 import Logo from './Logo';
+import { GridPattern } from './ui/grid-pattern';
 
 const Landing: React.FC = () => {
     const navigate = useNavigate();
 
+    const scrollToSection = (id: string) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+
     return (
         <div className="min-h-screen bg-background flex flex-col font-sans">
             <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-                <div className="w-full px-0">
-                    <div className="flex h-14 sm:h-16 items-center justify-start">
-                        <Logo className="min-w-[120px] sm:min-w-[160px] lg:min-w-[180px]" iconClassName="h-10 sm:h-13 lg:h-14" />
-                        <div className="ml-auto flex items-center gap-2">
+                <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+                    <div className="relative flex items-center justify-between h-14 sm:h-16 w-full">
+                        <button
+                            type="button"
+                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                            className="flex items-center focus:outline-none"
+                            aria-label="Scroll to top"
+                        >
+                            <Logo className="min-w-[120px] sm:min-w-[160px] lg:min-w-[180px]" iconClassName="h-10 sm:h-13 lg:h-14" />
+                        </button>
+
+                        <div className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+                            {[
+                                { label: 'How it works', id: 'how' },
+                                { label: 'Why Writify', id: 'features' },
+                                { label: 'Get Started', id: 'get-started' },
+                            ].map((item) => (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => scrollToSection(item.id)}
+                                    className="px-3 py-1.5 text-sm rounded-md text-muted-foreground hover:text-foreground transition-colors"
+                                >
+                                    {item.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="flex items-center gap-2">
                             <DarkModeToggle />
                             <button
                                 onClick={() => navigate('/login')}
@@ -27,8 +57,15 @@ const Landing: React.FC = () => {
             </nav>
 
             <main className="flex-1">
-                <section className="pt-20 pb-24 lg:pt-28 lg:pb-32">
-                    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <section className="relative overflow-hidden min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] flex items-center justify-center py-20 lg:py-28">
+                    <GridPattern
+                        width={40}
+                        height={40}
+                        x={-1}
+                        y={-1}
+                        className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)] opacity-60 dark:opacity-40"
+                    />
+                    <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground leading-[1.12] mb-5">
                             The assignment marketplace for university students
                         </h1>
@@ -55,8 +92,8 @@ const Landing: React.FC = () => {
                     </div>
                 </section>
 
-                <section id="how" className="py-20 border-y border-border">
-                    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <section id="how" className="scroll-mt-16 py-20 border-y border-border">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="max-w-lg mb-12">
                             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-3">
                                 How Writify works
@@ -81,8 +118,8 @@ const Landing: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="py-20">
-                    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <section id="features" className="scroll-mt-16 py-20">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
                             <div>
                                 <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
@@ -126,7 +163,7 @@ const Landing: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="py-16 border-t border-border">
+                <section id="get-started" className="scroll-mt-16 py-16 border-t border-border">
                     <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h2 className="text-xl font-semibold tracking-tight text-foreground mb-3">
                             Ready to get started?
@@ -145,7 +182,7 @@ const Landing: React.FC = () => {
             </main>
 
             <footer className="border-t border-border py-6">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <Logo iconClassName="h-8" showText={true} textClassName="text-base font-semibold" />
                     <p className="text-xs text-muted-foreground">
                         &copy; {new Date().getFullYear()} Writify. All rights reserved.

@@ -68,7 +68,7 @@ const WriterProfile: React.FC = () => {
     return (
         <div className="min-h-screen bg-background flex flex-col">
             <Header title={writer.name} />
-            <main className="flex-1 max-w-5xl w-full mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <main className="flex-1 max-w-7xl w-full mx-auto py-8 px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <div className="lg:col-span-5 space-y-6">
                         <div className="border border-border rounded-lg bg-card p-5">

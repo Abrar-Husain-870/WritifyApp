@@ -129,7 +129,7 @@ const BrowseRequests: React.FC = () => {
     return (
         <div className="min-h-screen bg-background flex flex-col">
             <Header title="Browse Requests" />
-            <main className="flex-1 max-w-5xl w-full mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <main className="flex-1 max-w-7xl w-full mx-auto py-8 px-4 sm:px-6 lg:px-8">
                 {loading ? (
                     <div className="space-y-3">
                         <Skeleton className="h-8 w-48 mb-4" />
