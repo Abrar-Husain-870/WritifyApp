@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ title, showBackButton = true }) => {
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-            <div className="w-full px-0">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-[auto,1fr,auto] items-center h-14 sm:h-16 w-full gap-2 sm:gap-4">
                     <div className="flex items-center gap-4">
                         {!showBackButton ? (
